@@ -93,6 +93,15 @@ export function BidForm({ auction, hasBids }: { auction: AuctionResponse; hasBid
     onError: (error) => setTopupMessage(getErrorMessage(error)),
   })
 
+  const holdDepositMutation = useMutation({
+    mutationFn: () => walletApi.holdDeposit(auction.id),
+    onSuccess: (hold) => {
+      setBidMessage(`تم حجز مبلغ التأمين (${formatMoney(hold.amount)}) بنجاح، يمكنك المزايدة الآن.`)
+      refreshAfterMutation()
+    },
+    onError: (error) => setBidMessage(getErrorMessage(error)),
+  })
+
   if (!isAuthenticated) {
     return (
       <Alert tone="info">
@@ -256,7 +265,7 @@ export function BidForm({ auction, hasBids }: { auction: AuctionResponse; hasBid
           <div
             role="alert"
             className={`mt-3 rounded-card border p-3 text-small ${
-              bidMessage.includes(highestBidderMessage)
+              bidMessage.includes(highestBidderMessage) || bidMessage.includes('تم حجز مبلغ التأمين')
                 ? 'border-accent-line bg-accent-soft text-accent'
                 : 'border-danger-line bg-danger-soft text-danger'
             }`}
@@ -266,6 +275,23 @@ export function BidForm({ auction, hasBids }: { auction: AuctionResponse; hasBid
           </div>
         )}
       </form>
+
+      {!isClosed && !isSeller && !needsTopUp && !hasHeldDeposit && !busy && !depositQuery.isError && (
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          loading={holdDepositMutation.isPending}
+          onClick={() => {
+            setBidMessage(null)
+            holdDepositMutation.mutate()
+          }}
+          className="w-full"
+          data-testid="hold-deposit-button"
+        >
+          حجز التأمين مسبقاً ({formatMoney(auction.depositAmount)})
+        </Button>
+      )}
 
       <dl className="space-y-0">
         <div

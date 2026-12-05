@@ -106,8 +106,13 @@ export function AppLayout() {
     <div className="min-h-screen bg-bg text-text">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-bg/90 backdrop-blur">
         <div className="page-shell flex h-16 items-center gap-3 lg:gap-4">
-          <Link to="/" onClick={closeMenus} className="text-[26px] font-extrabold text-accent">
-            صفقة
+          <Link to="/" onClick={closeMenus} className="flex items-center gap-2.5">
+            <img
+              src="/safqaM.jpeg"
+              alt="صفقة"
+              className="h-10 w-auto rounded-md object-contain"
+            />
+            <span className="text-[26px] font-extrabold text-accent">صفقة</span>
           </Link>
 
           <nav
