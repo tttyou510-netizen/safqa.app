@@ -225,7 +225,7 @@ export function BidForm({ auction, hasBids }: { auction: AuctionResponse; hasBid
           data-testid="bid-amount"
         />
 
-        <div className="mt-3 flex flex-wrap gap-2" aria-label="زيادات سريعة">
+        <div className="mt-3 grid grid-cols-3 gap-2" aria-label="زيادات سريعة">
           {quickBids.map((option) => (
             <Button
               key={option.label}
@@ -234,6 +234,7 @@ export function BidForm({ auction, hasBids }: { auction: AuctionResponse; hasBid
               variant="secondary"
               disabled={submitDisabled}
               onClick={() => setAmount(bidAmount(option.value))}
+              className="w-full"
             >
               <bdi>{option.label}</bdi>
             </Button>

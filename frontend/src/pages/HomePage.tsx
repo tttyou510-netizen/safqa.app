@@ -13,7 +13,7 @@ import { formatCount } from '../lib/format'
 
 const PAGE_SIZE = 12
 const gridClass =
-  'grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(290px,1fr))] sm:gap-[22px]'
+  'grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-[22px] lg:grid-cols-3 xl:grid-cols-4'
 
 export function HomePage() {
   const [page, setPage] = useState(0)
@@ -44,17 +44,21 @@ export function HomePage() {
 
   return (
     <section>
-      <div className="mb-8">
+      <div className="mb-5 sm:mb-8">
         <h1 className="text-h1 font-bold text-text">المزادات الجارية</h1>
         <p className="mt-1 text-small text-text-muted">زايد على أفضل المنتجات لحظة بلحظة</p>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="تصفية المزادات حسب الفئة">
+      <div
+        className="no-scrollbar mb-4 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        aria-label="تصفية المزادات حسب الفئة"
+      >
         <Button
           size="sm"
           variant={category === null ? 'primary' : 'secondary'}
           aria-pressed={category === null}
           onClick={() => selectCategory(null)}
+          className="shrink-0"
         >
           الكل
         </Button>
@@ -65,6 +69,7 @@ export function HomePage() {
             variant={category === item ? 'primary' : 'secondary'}
             aria-pressed={category === item}
             onClick={() => selectCategory(item)}
+            className="shrink-0"
           >
             {categoryLabel(item)}
           </Button>
@@ -72,7 +77,7 @@ export function HomePage() {
       </div>
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="relative w-full max-w-[340px]">
+        <div className="relative w-full sm:max-w-[340px]">
           <Search
             aria-hidden="true"
             className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-text-muted"
